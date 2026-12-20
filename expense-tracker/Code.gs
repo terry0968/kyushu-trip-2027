@@ -1,6 +1,8 @@
 const EXPENSE_SHEET_ID_PROPERTY = "EXPENSE_SPREADSHEET_ID";
 const EXPENSE_TIME_ZONE = "Asia/Taipei";
 const EXPENSE_SHEET_NAME = "記帳明細";
+const MEMBER_SHEET_NAME = "成員";
+const DEFAULT_MEMBERS = ["家人1", "家人2", "家人3", "家人4", "家人5", "家人6", "家人7"];
 const ESUN_RATE_URL = "https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates";
 
 function doGet() {
@@ -24,8 +26,9 @@ function getExpenseDashboard() {
   const sheet = getExpenseSheet_();
   const lastRow = sheet.getLastRow();
   const rows = lastRow > 1
-    ? sheet.getRange(2, 1, lastRow - 1, 7).getValues()
+    ? sheet.getRange(2, 1, lastRow - 1, 9).getValues()
     : [];
+  const members = getMembers_();
   const totals = rows.reduce(function (sum, row) {
     sum.jpy += Number(row[2]) || 0;
     sum.twd += Number(row[3]) || 0;
@@ -39,7 +42,9 @@ function getExpenseDashboard() {
       jpy: Number(row[2]) || 0,
       twd: Number(row[3]) || 0,
       rate: Number(row[4]) || 0,
-      source: String(row[5] || "")
+      source: String(row[5] || ""),
+      payer: String(row[7] || ""),
+      sharers: splitSharers_(row[8])
     };
   });
 
@@ -47,6 +52,8 @@ function getExpenseDashboard() {
     rate: getEsunYenCashSellingRate_(),
     totals: totals,
     entries: recent,
+    members: members,
+    split: buildSplit_(rows, members),
     spreadsheetUrl: getExpenseSpreadsheet_().getUrl()
   };
 }
@@ -68,6 +75,19 @@ function saveExpense(input) {
     throw new Error("幣別無效，請重新選擇輸入欄位。");
   }
 
+  const members = getMembers_();
+  const payer = String(input.payer || "").trim();
+  if (members.indexOf(payer) === -1) {
+    throw new Error("請選擇付款人。");
+  }
+  const sharers = Array.isArray(input.sharers)
+    ? input.sharers.map(function (name) { return String(name).trim(); })
+      .filter(function (name, index, list) { return members.indexOf(name) !== -1 && list.indexOf(name) === index; })
+    : [];
+  if (sharers.length === 0) {
+    throw new Error("請至少選一位分攤的人。");
+  }
+
   const rate = getEsunYenCashSellingRate_();
   const jpy = input.currency === "JPY" ? amount : Math.round(amount / rate.value);
   const twd = input.currency === "TWD" ? amount : Math.round(amount * rate.value);
@@ -79,7 +99,9 @@ function saveExpense(input) {
     twd,
     rate.value,
     "玉山銀行 JPY 現金匯率賣出",
-    rate.retrievedAt
+    rate.retrievedAt,
+    payer,
+    sharers.join("、")
   ]);
   return {
     item: item,
@@ -131,7 +153,85 @@ function getExpenseSheet_() {
     "匯率（TWD/JPY）",
     "匯率來源及種類"
   ]]);
+  sheet.getRange(1, 8, 1, 2).setValues([[
+    "付款人",
+    "分攤成員"
+  ]]).setFontWeight("bold").setBackground("#F6D27A");
   return sheet;
+}
+
+function getMembers_() {
+  const spreadsheet = getExpenseSpreadsheet_();
+  let sheet = spreadsheet.getSheetByName(MEMBER_SHEET_NAME);
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(MEMBER_SHEET_NAME);
+    sheet.getRange(1, 1, DEFAULT_MEMBERS.length + 1, 1).setValues(
+      [["成員名稱（可直接改成家人的稱呼）"]].concat(DEFAULT_MEMBERS.map(function (name) { return [name]; }))
+    );
+    sheet.getRange(1, 1).setFontWeight("bold").setBackground("#F6D27A");
+    sheet.setFrozenRows(1);
+    sheet.autoResizeColumns(1, 1);
+  }
+  const lastRow = sheet.getLastRow();
+  const names = lastRow > 1
+    ? sheet.getRange(2, 1, lastRow - 1, 1).getValues()
+      .map(function (row) { return String(row[0]).trim(); })
+      .filter(function (name, index, list) { return name && list.indexOf(name) === index; })
+    : [];
+  return names.length ? names : DEFAULT_MEMBERS.slice();
+}
+
+function splitSharers_(value) {
+  return String(value || "").split(/[、,，]/)
+    .map(function (name) { return name.trim(); })
+    .filter(function (name) { return name; });
+}
+
+function buildSplit_(rows, members) {
+  const people = {};
+  members.forEach(function (name) { people[name] = { name: name, paid: 0, share: 0 }; });
+  const unassigned = { count: 0, twd: 0 };
+  rows.forEach(function (row) {
+    const twd = Number(row[3]) || 0;
+    const payer = String(row[7] || "").trim();
+    const sharers = splitSharers_(row[8]).filter(function (name) { return people[name]; });
+    if (!people[payer] || sharers.length === 0) {
+      unassigned.count += 1;
+      unassigned.twd += twd;
+      return;
+    }
+    people[payer].paid += twd;
+    sharers.forEach(function (name) { people[name].share += twd / sharers.length; });
+  });
+  const list = members.map(function (name) {
+    const person = people[name];
+    return {
+      name: name,
+      paid: Math.round(person.paid),
+      share: Math.round(person.share),
+      balance: Math.round(person.paid - person.share)
+    };
+  });
+  const creditors = list.filter(function (p) { return p.balance > 0; })
+    .map(function (p) { return { name: p.name, amount: p.balance }; });
+  const debtors = list.filter(function (p) { return p.balance < 0; })
+    .map(function (p) { return { name: p.name, amount: -p.balance }; });
+  creditors.sort(function (a, b) { return b.amount - a.amount; });
+  debtors.sort(function (a, b) { return b.amount - a.amount; });
+  const transfers = [];
+  let i = 0;
+  let j = 0;
+  while (i < debtors.length && j < creditors.length) {
+    const amount = Math.min(debtors[i].amount, creditors[j].amount);
+    if (amount >= 1) {
+      transfers.push({ from: debtors[i].name, to: creditors[j].name, twd: amount });
+    }
+    debtors[i].amount -= amount;
+    creditors[j].amount -= amount;
+    if (debtors[i].amount < 1) i += 1;
+    if (creditors[j].amount < 1) j += 1;
+  }
+  return { people: list, transfers: transfers, unassigned: unassigned };
 }
 
 function getEsunYenCashSellingRate_() {

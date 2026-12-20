@@ -218,6 +218,44 @@
     .expense-actions { margin-top: 14px !important; }
     .expense-status { min-height: 22px; margin-top: 8px !important; color: var(--muted) !important; font-size: 13px !important; }
     .expense-status[data-kind="error"] { color: #9c3d35 !important; }
+    .weather-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    .weather-day { border: 2px solid var(--ink); border-radius: 16px; background: #fff; padding: 10px 8px; text-align: center; line-height: 1.35; }
+    .weather-day--k { background: #fdf0e9; }
+    .weather-day--f { background: #eaf5f8; }
+    .weather-date { display: block; font-weight: 700; }
+    .weather-city { display: block; color: var(--muted); font-size: 12px; }
+    .weather-icon { display: block; margin: 4px 0 2px; font-size: 26px; }
+    .weather-temp { display: block; font-size: 15px; font-weight: 700; }
+    .weather-rain { display: block; color: #3f6f8c; font-size: 12px; }
+    .weather-kind { display: inline-block; margin-top: 4px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff4d8; padding: 0 7px; font-size: 11px; }
+    .weather-kind--live { background: var(--green); }
+    .weather-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .day-weather { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; padding: 1px 10px; font-size: 13px; }
+    .leg-title { margin: 0 0 9px; font-size: 16px; }
+    .leg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .leg { border: 2px solid var(--ink); border-radius: 16px; background: #fff; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+    .leg-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .leg-time { font-weight: 700; font-size: 14px; }
+    .leg-route { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 700; }
+    .leg dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; margin: 0; }
+    .leg dt { color: var(--muted); }
+    .leg dd { margin: 0; }
+    .leg-note { margin: 4px 0 0; color: #605b55; font-size: 12px; }
+    .pack-people { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pack-person { border: 2px solid var(--ink); border-radius: 999px; background: #fff; padding: 5px 13px; font: inherit; font-size: 14px; cursor: pointer; }
+    .pack-person[aria-pressed="true"] { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+    .pack-person small { margin-left: 5px; color: var(--muted); font-size: 12px; }
+    .pack-card { padding: clamp(16px, 4vw, 24px); }
+    .pack-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .pack-head h3 { margin: 0; font-size: 20px; }
+    .pack-rename { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .pack-rename input { width: 9em; min-height: 34px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); padding: 3px 8px; font: inherit; }
+    .pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .pack-group h4 { margin: 0 0 8px; font-size: 16px; }
+    .pack-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pack-button { border: 2px solid var(--ink); border-radius: 999px; background: var(--blue); padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+    @media (max-width: 900px) { .weather-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pack-grid { grid-template-columns: 1fr; } }
     .notice { margin-top: 18px; background: #fff4d8; padding: 13px 16px; font-size: 14px; }
     footer { border-top: var(--line); padding: 22px 16px 30px; text-align: center; font-size: 14px; }
     .footer-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
@@ -286,7 +324,7 @@
     </a>
     <nav aria-label="主選單">
       <ul class="nav-links">
-        <li><a href="#home">首頁</a></li><li><a href="#flights">航班</a></li><li><a href="#itinerary">行程</a></li><li><a href="#map-list">地圖清單</a></li><li><a href="#expense">旅費記帳</a></li><li><a href="#todo">待辦</a></li><li><a href="#stay">住宿</a></li><li><a href="#tax-free">退稅新制</a></li>
+        <li><a href="#home">首頁</a></li><li><a href="#flights">航班</a></li><li><a href="#weather">天氣</a></li><li><a href="#itinerary">行程</a></li><li><a href="#map-list">地圖清單</a></li><li><a href="#expense">旅費記帳</a></li><li><a href="#todo">待辦</a></li><li><a href="#packing">行李</a></li><li><a href="#stay">住宿</a></li><li><a href="#tax-free">退稅新制</a></li>
       </ul>
     </nav>
   </header>
@@ -368,9 +406,19 @@
       </div>
     </section>
 
+    <section class="section" id="weather" aria-labelledby="weather-title">
+      <div class="section-heading">
+        <h2 id="weather-title"><span class="dot dot--blue"></span>每日天氣</h2>
+        <p class="section-note">熊本 3 晚・福岡 3 晚</p>
+      </div>
+      <div class="weather-grid" id="weather-grid"></div>
+      <p class="weather-note" id="weather-note">出發前 16 天內（約 2/12 起）會自動換成天氣預報；在那之前顯示往年同期的大約氣溫。</p>
+    </section>
+
     <section class="section" id="itinerary" aria-labelledby="itinerary-title">
       <div class="section-heading">
         <h2 id="itinerary-title"><span class="dot dot--green"></span>每日行程</h2>
+        <p class="section-note">每天上方有交通小卡：搭什麼、幾點、車資</p>
       </div>
       <div class="tabs" role="tablist" aria-label="選擇旅行日期" id="day-tabs"></div>
       <div id="day-panels"></div>
@@ -399,17 +447,19 @@
     <section class="section" id="expense" aria-labelledby="expense-title">
       <div class="section-heading">
         <h2 id="expense-title"><span class="dot dot--yellow"></span>旅費記帳</h2>
-        <p class="section-note">Google 試算表・玉山銀行日圓匯率</p>
+        <p class="section-note">Google 試算表・玉山銀行日圓匯率・平均分攤</p>
       </div>
       <div class="expense-card">
         <h3>把旅途花費記下來</h3>
-        <p>記錄購買品名與日幣、台幣金額；時間由系統自動記錄，並依玉山銀行日圓現金賣出牌告換算。</p>
+        <p>記錄購買品名與日幣、台幣金額，選擇誰付的錢、由哪些人分攤；時間由系統自動記錄，並依玉山銀行日圓現金賣出牌告換算。記帳頁會算出每個人付了多少、該分攤多少，以及最後誰要轉給誰多少錢。</p>
         <details class="expense-setup">
           <summary><strong>管理員設定（首次部署時才需要）</strong></summary>
           <ol>
             <li>到 <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer">Google Apps Script</a> 建立新專案：將 <a href="https://github.com/terry0968/kyushu-trip-2027/blob/main/expense-tracker/Code.gs" target="_blank" rel="noopener noreferrer">Code.gs</a> 內容貼入程式檔；再按左側「檔案」旁的「＋」→「HTML」，檔名輸入 <code>Index</code>（系統會顯示為 Index.html），並貼入 <a href="https://github.com/terry0968/kyushu-trip-2027/blob/main/expense-tracker/Index.html" target="_blank" rel="noopener noreferrer">Index.html</a> 的內容。請勿把 HTML 建成 .gs 程式檔。</li>
             <li>執行 <code>setupExpenseTracker</code> 並授權以建立試算表；再執行 <code>authorizeExpenseTracker</code> 授權讀取玉山銀行匯率。</li>
             <li>部署為「網頁應用程式」，執行身分選「我」、存取權選「任何人」。其他家人不必輸入網址；若日後另建新部署，請更新本頁的記帳連結一次。</li>
+            <li>到試算表的「成員」工作表，把「家人1」到「家人7」改成家人的稱呼，記帳頁的付款人和分攤對象就會用這些名字。</li>
+            <li>更新程式後：貼上新版 Code.gs 與 Index.html，再到「部署」→「管理部署」→ 編輯（鉛筆）→ 版本選「新版本」→「部署」，網址不會改變。</li>
           </ol>
         </details>
         <p class="expense-actions"><a class="expense-button" href="https://script.google.com/macros/s/AKfycbwRWqZqYZDQeBY1bLjynXMp80rWO2yMUYUV1TmX2tXhJeG2b4UV1_UR-nG-z_0SnZ4H/exec" target="_blank" rel="noopener noreferrer">開啟家庭記帳頁</a></p>
@@ -424,6 +474,15 @@
       </div>
       <div class="todo-grid" id="todo-grid"></div>
       <p class="storage-note" id="storage-note" role="status">此瀏覽器無法使用本機儲存；勾選狀態僅暫存在目前頁面。</p>
+    </section>
+
+    <section class="section" id="packing" aria-labelledby="packing-title">
+      <div class="section-heading">
+        <h2 id="packing-title"><span class="dot dot--green"></span>行李打勾清單</h2>
+        <p class="section-note">每個人各自一份，勾選會保存在這台裝置上</p>
+      </div>
+      <div class="pack-people" id="pack-people" role="group" aria-label="選擇要看誰的行李"></div>
+      <article class="card pack-card" id="pack-card"></article>
     </section>
 
     <section class="section" id="stay" aria-labelledby="stay-title">
@@ -1039,6 +1098,60 @@
       }
     ];
 
+    const TRIP_YEAR = 2027;
+    const dayInfo = {
+      "2/28": { iso: "2027-02-28", city: "k" }, "3/1": { iso: "2027-03-01", city: "k" }, "3/2": { iso: "2027-03-02", city: "k" },
+      "3/3": { iso: "2027-03-03", city: "f", from: "k" }, "3/4": { iso: "2027-03-04", city: "f" }, "3/5": { iso: "2027-03-05", city: "f" }, "3/6": { iso: "2027-03-06", city: "f" }
+    };
+    const cities = {
+      k: { name: "熊本", lat: 32.8031, lon: 130.7079, normal: { max: 14, min: 3 } },
+      f: { name: "福岡", lat: 33.5902, lon: 130.4017, normal: { max: 13, min: 5 } }
+    };
+
+    const legs = {
+      "2/28": [
+        { time: "07:30", mode: "飛機", route: "桃園 T1 → 阿蘇熊本機場", duration: "約 2 小時 5 分", fare: "已購票（星宇航空 JX846）", note: "10:35 抵達，建議 05:30 前到桃園機場。" },
+        { time: "約 11:15", mode: "機場巴士", route: "熊本機場 → 熊本桜町バスターミナル", duration: "約 40–55 分", fare: "大人 ¥1,400・兒童待確認", note: "1 樓搭乘，不用預約；KOKO 在下車的同一棟。" }
+      ],
+      "3/1": [
+        { time: "09:00", mode: "周遊巴士", route: "桜町 → 熊本城（しろめぐりん）", duration: "約 10 分", fare: "每次約 ¥160・兒童半價", note: "7 人也可以叫兩台計程車。" },
+        { time: "下午", mode: "市電", route: "熊本城周邊 → 通町筋・辛島町", duration: "約 5–10 分", fare: "均一價 大人 ¥180・兒童 ¥90", note: "晚餐肉烈在辛島町站步行約 3 分。" }
+      ],
+      "3/2": [
+        { time: "09:00", mode: "市電", route: "辛島町 → 動植物園入口", duration: "約 25 分", fare: "大人 ¥180・兒童 ¥90", note: "搭往健軍方向，下車步行約 10 分。" },
+        { time: "11:15", mode: "市電", route: "動植物園入口 → 水前寺公園", duration: "約 10 分", fare: "大人 ¥180・兒童 ¥90", note: "豚美 11:30 開店。" },
+        { time: "傍晚", mode: "市電", route: "水前寺公園 → 辛島町（SAKURA MACHI）", duration: "約 20 分", fare: "大人 ¥180・兒童 ¥90", note: "あそびパーク、但馬屋都在 SAKURA MACHI。" }
+      ],
+      "3/3": [
+        { time: "09:30", mode: "計程車", route: "KOKO → JR 熊本站", duration: "約 10–15 分", fare: "依跳表", note: "7 人叫兩台；也可以搭市電（¥180）。" },
+        { time: "約 13:30", mode: "新幹線", route: "熊本 → 博多（九州新幹線）", duration: "約 35–50 分", fare: "指定席 大人 ¥5,840・兒童 ¥2,920", note: "「九州ネット早特7」大人 ¥3,900–4,800，7 天前訂。學齡前不佔位免費。" },
+        { time: "約 14:30", mode: "地鐵", route: "博多 → 櫛田神社前（七隈線）", duration: "1 站，約 3 分", fare: "大人 ¥210・兒童 ¥110", note: "或從博多口步行約 9 分到 CROOM。" }
+      ],
+      "3/4": [
+        { time: "08:30", mode: "地鐵", route: "櫛田神社前 → 天神南（七隈線）", duration: "約 3 分", fare: "大人 ¥210・兒童 ¥110", note: "步行到西鐵福岡（天神）站。" },
+        { time: "約 08:45", mode: "西鐵電車", route: "西鐵福岡（天神）→ 太宰府", duration: "約 30–40 分", fare: "單程 大人 ¥480・兒童 ¥240", note: "在二日市轉車。" },
+        { time: "15:30", mode: "西鐵電車", route: "太宰府 → 西鐵福岡（天神）", duration: "約 30–40 分", fare: "單程 大人 ¥480・兒童 ¥240", note: "累了可以從天神南搭七隈線回飯店。" }
+      ],
+      "3/5": [
+        { time: "09:30", mode: "地鐵", route: "櫛田神社前 → 天神南 → 大濠公園", duration: "約 15–20 分", fare: "大人約 ¥260・兒童約半價", note: "天神南步行轉空港線到天神，再搭到大濠公園站。" },
+        { time: "下午", mode: "巴士", route: "大濠公園 → 福岡タワー（西鐵巴士）", duration: "約 20 分", fare: "大人約 ¥200–260・兒童半價", note: "可以用 IC 卡。" },
+        { time: "17:00", mode: "計程車", route: "百道 → 梅山鉄平食堂（渡辺通）", duration: "約 15–20 分", fare: "依跳表", note: "吃完從渡辺通站搭七隈線回櫛田神社前（¥210）。" }
+      ],
+      "3/6": [
+        { time: "15:00", mode: "機場巴士", route: "博多站筑紫口 → 福岡機場國際線（西鐵）", duration: "約 20–25 分", fare: "大人 ¥400・兒童 ¥200", note: "從 CROOM 步行約 9 分到博多站；行李多就叫兩台計程車。" },
+        { time: "19:10", mode: "飛機", route: "福岡國際線 → 桃園 T1", duration: "約 2 小時 40 分", fare: "已購票（星宇航空 JX841）", note: "16:00 到機場，先辦退稅再托運。" }
+      ]
+    };
+
+    const packPeople = ["大人 1", "大人 2", "大人 3", "大人 4", "大人 5", "小學生", "幼兒"];
+    const packCommon = [
+      { title: "證件與錢", items: ["護照", "電子機票／登機證（手機）", "日幣現金", "信用卡", "IC 卡（Suica、SUGOCA 等）", "手機、充電線、行動電源"] },
+      { title: "衣物", items: ["保暖外套", "毛衣或刷毛衣", "帽子、圍巾、手套", "好走的鞋子", "換洗衣物 7 天", "睡衣"] },
+      { title: "日用品", items: ["常備藥", "口罩", "牙刷、牙膏", "保養品、護唇膏", "折疊傘", "購物袋"] }
+    ];
+    const packChild = { title: "小朋友加帶", items: ["兒童常備藥（退燒、腸胃）", "濕紙巾、面紙", "水壺", "小零食", "車上玩具或繪本", "備用衣物一套"] };
+    const packInfant = { title: "幼兒加帶", items: ["尿布", "奶粉、奶瓶（需要的話）", "推車或背巾", "防寒小毯子", "安撫小物"] };
+
     const tabsElement = document.getElementById("day-tabs");
     const panelsElement = document.getElementById("day-panels");
 
@@ -1082,8 +1195,10 @@
           : event.title;
         return `<li class="event"><span class="event-marker" aria-hidden="true">${day.icon}</span><time class="event-time">${event.time}</time><div class="event-body"><h4>${title}</h4><div class="event-tags">${tags}</div><p>${event.text}</p></div></li>`;
       }).join("");
+      const dayLegs = legs[day.date] || [];
+      const legCards = dayLegs.length ? `<h4 class="leg-title">今天的交通</h4><div class="leg-grid">${dayLegs.map((leg) => `<div class="leg"><div class="leg-head"><span class="leg-time">${leg.time}</span><span class="transport ${transportClass(leg.mode)}">${leg.mode}</span></div><span class="leg-route">${leg.route}</span><dl><dt>時間</dt><dd>${leg.duration}</dd><dt>車資</dt><dd>${leg.fare}</dd></dl>${leg.note ? `<p class="leg-note">${leg.note}</p>` : ""}</div>`).join("")}</div>` : "";
       const choices = day.choices ? `<div class="choice-grid" aria-label="彈性替代行程">${day.choices.map((choice) => `<div class="choice"><h4>${choice.title}</h4><p>${choice.text}</p></div>`).join("")}</div>` : "";
-      panel.innerHTML = `<article class="day-card"><header class="day-title"><span class="day-illustration" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39h34M11 39V20l13-10 13 10v19M18 39V27h12v12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 20h32" stroke="#3E3A39" stroke-width="3"/><circle cx="35" cy="10" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/></svg></span><div><h3>${day.date}（${day.weekday.slice(1)}）${day.title}</h3><p>Day ${index + 1}・${day.city}</p></div></header>${alert}<ol class="timeline">${events}</ol>${choices}</article>`;
+      panel.innerHTML = `<article class="day-card"><header class="day-title"><span class="day-illustration" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39h34M11 39V20l13-10 13 10v19M18 39V27h12v12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 20h32" stroke="#3E3A39" stroke-width="3"/><circle cx="35" cy="10" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/></svg></span><div><h3>${day.date}（${day.weekday.slice(1)}）${day.title}</h3><p>Day ${index + 1}・${day.city}</p><span class="day-weather" data-weather-date="${day.date}">天氣讀取中…</span></div></header>${alert}${legCards}<ol class="timeline">${events}</ol>${choices}</article>`;
       panelsElement.append(panel);
       tab.addEventListener("click", () => selectDay(index, false));
       tab.addEventListener("keydown", (event) => {
@@ -1129,6 +1244,178 @@
     }
     updateCountdown();
     window.setInterval(updateCountdown, 60000);
+
+    const weatherCodes = [
+      [[0], "☀️", "晴"], [[1, 2], "🌤️", "晴時多雲"], [[3], "☁️", "陰"], [[45, 48], "🌫️", "霧"],
+      [[51, 53, 55, 56, 57], "🌦️", "毛毛雨"], [[61, 63, 65, 66, 67, 80, 81, 82], "🌧️", "雨"],
+      [[71, 73, 75, 77, 85, 86], "🌨️", "雪"], [[95, 96, 99], "⛈️", "雷雨"]
+    ];
+    function describeWeather(code) {
+      const found = weatherCodes.find(([codes]) => codes.includes(code));
+      return found ? { icon: found[1], text: found[2] } : { icon: "🌡️", text: "" };
+    }
+    function renderWeather(forecasts) {
+      const grid = document.getElementById("weather-grid");
+      grid.replaceChildren();
+      let liveCount = 0;
+      Object.entries(dayInfo).forEach(([date, info]) => {
+        const city = cities[info.city];
+        const live = forecasts[info.city] && forecasts[info.city][info.iso];
+        const cityLabel = info.from ? `${cities[info.from].name} → ${city.name}` : city.name;
+        const card = document.createElement("div");
+        card.className = `weather-day weather-day--${info.city}`;
+        let chip;
+        if (live) {
+          liveCount += 1;
+          const w = describeWeather(live.code);
+          const rain = Number.isFinite(live.rain) ? `降雨 ${live.rain}%` : "";
+          card.innerHTML = `<span class="weather-date">${date}</span><span class="weather-city">${cityLabel}</span><span class="weather-icon" aria-hidden="true">${w.icon}</span><span class="weather-temp">${Math.round(live.min)}–${Math.round(live.max)}°C</span><span class="weather-rain">${w.text}${rain ? "・" + rain : ""}</span><span class="weather-kind weather-kind--live">預報</span>`;
+          chip = `${w.icon} ${city.name} ${Math.round(live.min)}–${Math.round(live.max)}°C${rain ? "・" + rain : ""}`;
+        } else {
+          card.innerHTML = `<span class="weather-date">${date}</span><span class="weather-city">${cityLabel}</span><span class="weather-icon" aria-hidden="true">🧥</span><span class="weather-temp">約 ${city.normal.min}–${city.normal.max}°C</span><span class="weather-rain">往年同期</span><span class="weather-kind">參考</span>`;
+          chip = `🧥 ${city.name} 往年約 ${city.normal.min}–${city.normal.max}°C`;
+        }
+        grid.append(card);
+        const dayChip = document.querySelector(`[data-weather-date="${date}"]`);
+        if (dayChip) dayChip.textContent = chip;
+      });
+      const note = document.getElementById("weather-note");
+      if (liveCount === 7) note.textContent = "預報資料來自 Open-Meteo，每次打開網頁會更新；出門前再看一次日本氣象廳。";
+      else if (liveCount > 0) note.textContent = "部分日期已有預報（Open-Meteo），其他日期先顯示往年同期的大約氣溫。";
+    }
+    async function loadWeather() {
+      renderWeather({});
+      const firstDay = new Date("2027-02-28T00:00:00+09:00").getTime();
+      const lastDay = new Date("2027-03-06T23:59:59+09:00").getTime();
+      const now = Date.now();
+      if (now > lastDay || firstDay - now > 16 * 86400000) return;
+      const forecasts = {};
+      try {
+        await Promise.all(Object.entries(cities).map(async ([key, city]) => {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          forecasts[key] = {};
+          data.daily.time.forEach((iso, i) => {
+            forecasts[key][iso] = { code: data.daily.weather_code[i], max: data.daily.temperature_2m_max[i], min: data.daily.temperature_2m_min[i], rain: data.daily.precipitation_probability_max[i] };
+          });
+        }));
+        renderWeather(forecasts);
+      } catch (error) {
+        console.error("天氣預報讀取失敗。", error);
+        document.getElementById("weather-note").textContent = "天氣預報暫時讀不到，先顯示往年同期的大約氣溫。";
+      }
+    }
+    loadWeather();
+
+    const packKey = "kyushu-family-trip-2027-packing";
+    let packState = { names: {}, checked: {}, current: 0 };
+    try {
+      const stored = JSON.parse(localStorage.getItem(packKey) || "null");
+      if (stored && typeof stored === "object") packState = { names: stored.names || {}, checked: stored.checked || {}, current: Number(stored.current) || 0 };
+    } catch (error) {
+      console.error("無法讀取行李清單的本機儲存狀態。", error);
+    }
+    function savePack() {
+      try { localStorage.setItem(packKey, JSON.stringify(packState)); } catch (error) { console.error("無法儲存行李清單。", error); }
+    }
+    function packGroupsFor(index) {
+      const label = packPeople[index];
+      if (label === "小學生") return [...packCommon, packChild];
+      if (label === "幼兒") return [...packCommon, packChild, packInfant];
+      return packCommon;
+    }
+    function personName(index) { return packState.names[index] || packPeople[index]; }
+    function packProgress(index) {
+      const all = packGroupsFor(index).flatMap((g) => g.items.map((item) => `${g.title}::${item}`));
+      const done = all.filter((key) => (packState.checked[index] || {})[key]).length;
+      return [done, all.length];
+    }
+    function renderPackPeople() {
+      const wrap = document.getElementById("pack-people");
+      wrap.replaceChildren();
+      packPeople.forEach((_, index) => {
+        const [done, total] = packProgress(index);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pack-person";
+        button.setAttribute("aria-pressed", String(index === packState.current));
+        button.textContent = personName(index);
+        const count = document.createElement("small");
+        count.textContent = `${done}/${total}`;
+        button.append(count);
+        button.addEventListener("click", () => { packState.current = index; savePack(); renderPack(); });
+        wrap.append(button);
+      });
+    }
+    function renderPack() {
+      if (!(packState.current >= 0 && packState.current < packPeople.length)) packState.current = 0;
+      const index = packState.current;
+      const card = document.getElementById("pack-card");
+      card.replaceChildren();
+      const head = document.createElement("div");
+      head.className = "pack-head";
+      const title = document.createElement("h3");
+      const [done, total] = packProgress(index);
+      title.textContent = `${personName(index)} 的行李（${done}/${total}）`;
+      const rename = document.createElement("label");
+      rename.className = "pack-rename";
+      rename.textContent = "名字";
+      const input = document.createElement("input");
+      input.value = packState.names[index] || "";
+      input.placeholder = packPeople[index];
+      input.maxLength = 12;
+      input.addEventListener("change", () => {
+        const value = input.value.trim();
+        if (value) packState.names[index] = value; else delete packState.names[index];
+        savePack(); renderPack();
+      });
+      rename.append(input);
+      head.append(title, rename);
+      const grid = document.createElement("div");
+      grid.className = "pack-grid";
+      const checked = packState.checked[index] || (packState.checked[index] = {});
+      packGroupsFor(index).forEach((group) => {
+        const box = document.createElement("div");
+        box.className = "pack-group";
+        const h = document.createElement("h4");
+        h.textContent = group.title;
+        const list = document.createElement("ul");
+        list.className = "todo-list";
+        group.items.forEach((item) => {
+          const key = `${group.title}::${item}`;
+          const li = document.createElement("li");
+          const label = document.createElement("label");
+          label.className = "todo-item";
+          const box2 = document.createElement("input");
+          box2.type = "checkbox";
+          box2.checked = checked[key] === true;
+          box2.addEventListener("change", () => {
+            if (box2.checked) checked[key] = true; else delete checked[key];
+            savePack(); renderPack();
+          });
+          const text = document.createElement("span");
+          text.textContent = item;
+          label.append(box2, text);
+          li.append(label);
+          list.append(li);
+        });
+        box.append(h, list);
+        grid.append(box);
+      });
+      const actions = document.createElement("div");
+      actions.className = "pack-actions";
+      const clear = document.createElement("button");
+      clear.type = "button";
+      clear.className = "pack-button";
+      clear.textContent = "清除這個人的勾選";
+      clear.addEventListener("click", () => { packState.checked[index] = {}; savePack(); renderPack(); });
+      actions.append(clear);
+      card.append(head, grid, actions);
+      renderPackPeople();
+    }
+    renderPack();
 
     const todoGrid = document.getElementById("todo-grid");
     const storageNote = document.getElementById("storage-note");

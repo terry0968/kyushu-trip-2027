@@ -53,6 +53,17 @@
     th, td { border-bottom: 1px solid #d6cec1; padding: 8px 7px; text-align: left; white-space: nowrap; }
     th { background: #eaf5f8; }
     .empty { color: var(--muted); padding: 8px 0; }
+    select { width: 100%; min-height: 48px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); padding: 9px 12px; color: var(--ink); font: inherit; }
+    fieldset { margin: 0; border: 2px dashed var(--ink); border-radius: 14px; padding: 10px 12px; }
+    legend { padding: 0 6px; font-weight: 700; }
+    .sharer-list { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .sharer-list label { display: inline-flex; align-items: center; gap: 5px; font-weight: 400; }
+    .sharer-list input { width: 20px; min-height: 20px; accent-color: #527b65; }
+    .link-button { border: 0; background: none; padding: 0; color: #3f6f8c; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+    .plus { color: #356a46; font-weight: 700; }
+    .minus { color: #a13e35; font-weight: 700; }
+    .transfer-list { margin: 10px 0 0; padding-left: 20px; }
+    .transfer-list li + li { margin-top: 4px; }
     [hidden] { display: none !important; }
     @media (max-width: 480px) {
       .card { padding: 15px; }
@@ -91,6 +102,14 @@
               <input id="twd" name="twd" type="number" min="1" step="1" inputmode="decimal" placeholder="自動換算，也可直接輸入" required>
             </label>
           </div>
+          <label for="payer">誰付的錢
+            <select id="payer" name="payer" required></select>
+          </label>
+          <fieldset>
+            <legend>由哪些人分攤</legend>
+            <div class="sharer-list" id="sharers"></div>
+            <p class="hint"><button class="link-button" type="button" id="share-all">全選</button>　<button class="link-button" type="button" id="share-none">全不選</button>　預設全部的人平均分攤。</p>
+          </fieldset>
           <div class="actions">
             <button class="button" id="save-button" type="submit">儲存到 Google 試算表</button>
             <button class="button button--secondary" id="refresh-button" type="button">重新讀取匯率與紀錄</button>
@@ -107,12 +126,26 @@
         </div>
       </section>
 
+      <section class="card" aria-labelledby="split-title">
+        <h2 id="split-title">平均分攤結算（台幣）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>成員</th><th>已付</th><th>應分攤</th><th>差額</th></tr></thead>
+            <tbody id="split-body"></tbody>
+          </table>
+        </div>
+        <h2 style="margin-top:14px">怎麼轉帳最簡單</h2>
+        <p class="empty" id="transfer-empty">目前不用互相轉帳。</p>
+        <ul class="transfer-list" id="transfers"></ul>
+        <p class="hint" id="unassigned-note" hidden></p>
+        <p class="hint">成員名稱在試算表的「成員」工作表修改。</p>
+      </section>
       <section class="card" aria-labelledby="entries-title">
         <h2 id="entries-title">最近 30 筆紀錄</h2>
         <p class="empty" id="empty-state">目前還沒有支出紀錄。</p>
         <div class="table-wrap" id="table-wrap" hidden>
           <table>
-            <thead><tr><th>購買時間</th><th>品名</th><th>日幣</th><th>台幣</th><th>匯率</th><th>匯率來源</th></tr></thead>
+            <thead><tr><th>購買時間</th><th>品名</th><th>日幣</th><th>台幣</th><th>付款人</th><th>分攤</th><th>匯率</th></tr></thead>
             <tbody id="entries"></tbody>
           </table>
         </div>
@@ -130,6 +163,70 @@
     let exchangeRate = 0;
     let inputCurrency = "JPY";
     let isSaving = false;
+    let members = [];
+    function ntd(value) {
+      return "NT$" + Math.round(value).toLocaleString("zh-TW");
+    }
+    function renderMembers(list) {
+      const same = list.length === members.length && list.every(function (name, i) { return name === members[i]; });
+      if (same) return;
+      members = list;
+      const payer = document.getElementById("payer");
+      const previous = payer.value;
+      payer.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "請選擇";
+      payer.append(placeholder);
+      members.forEach(function (name) {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        payer.append(option);
+      });
+      if (members.indexOf(previous) !== -1) payer.value = previous;
+      const box = document.getElementById("sharers");
+      box.replaceChildren();
+      members.forEach(function (name) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = name;
+        input.checked = true;
+        label.append(input, document.createTextNode(name));
+        box.append(label);
+      });
+    }
+    function renderSplit(split) {
+      const body = document.getElementById("split-body");
+      body.replaceChildren();
+      split.people.forEach(function (person) {
+        const row = document.createElement("tr");
+        [person.name, ntd(person.paid), ntd(person.share)].forEach(function (value) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        const diff = document.createElement("td");
+        diff.className = person.balance > 0 ? "plus" : person.balance < 0 ? "minus" : "";
+        diff.textContent = person.balance > 0 ? "應收 " + ntd(person.balance)
+          : person.balance < 0 ? "應付 " + ntd(-person.balance) : "—";
+        row.append(diff);
+        body.append(row);
+      });
+      const list = document.getElementById("transfers");
+      list.replaceChildren();
+      split.transfers.forEach(function (t) {
+        const li = document.createElement("li");
+        li.textContent = t.from + " → " + t.to + "：" + ntd(t.twd);
+        list.append(li);
+      });
+      document.getElementById("transfer-empty").hidden = split.transfers.length > 0;
+      const note = document.getElementById("unassigned-note");
+      note.hidden = split.unassigned.count === 0;
+      note.textContent = "有 " + split.unassigned.count + " 筆（" + ntd(split.unassigned.twd) +
+        "）沒有填付款人或分攤成員，沒有算進結算；可以到試算表的「付款人」「分攤成員」欄補上。";
+    }
 
     function setStatus(element, message, kind) {
       element.textContent = message;
@@ -152,6 +249,8 @@
           document.getElementById("total-jpy").textContent = "¥" + formatMoney(data.totals.jpy, "JPY").replace(" 円", "");
           document.getElementById("total-twd").textContent = "NT$" + formatMoney(data.totals.twd, "TWD").replace(" 元", "");
           document.getElementById("sheet-link").href = data.spreadsheetUrl;
+          renderMembers(data.members);
+          renderSplit(data.split);
           renderEntries(data.entries);
           document.getElementById("refresh-button").disabled = false;
           setStatus(formStatus, successMessage || "匯率已更新；存檔時會再查詢一次。", "success");
@@ -174,8 +273,9 @@
       entries.forEach(function (entry) {
         const row = document.createElement("tr");
         [entry.time, entry.item, "¥" + Math.round(entry.jpy).toLocaleString("zh-TW"),
-          "NT$" + Math.round(entry.twd).toLocaleString("zh-TW"), entry.rate.toFixed(4),
-          entry.source
+          "NT$" + Math.round(entry.twd).toLocaleString("zh-TW"), entry.payer || "—",
+          entry.sharers.length ? (entry.sharers.length === members.length ? "全部" : entry.sharers.join("、")) : "—",
+          entry.rate.toFixed(4)
         ].forEach(function (value) {
           const cell = document.createElement("td");
           cell.textContent = value;
@@ -203,8 +303,18 @@
 
       const amount = Number(inputCurrency === "JPY" ? jpyInput.value : twdInput.value);
       const item = document.getElementById("item").value.trim();
+      const payer = document.getElementById("payer").value;
+      const sharers = Array.from(document.querySelectorAll("#sharers input:checked")).map(function (input) { return input.value; });
       if (!item || !Number.isFinite(amount) || amount <= 0) {
         setStatus(formStatus, "請填寫品名與有效金額。", "error");
+        return;
+      }
+      if (!payer) {
+        setStatus(formStatus, "請選擇誰付的錢。", "error");
+        return;
+      }
+      if (sharers.length === 0) {
+        setStatus(formStatus, "請至少選一位分攤的人。", "error");
         return;
       }
 
@@ -216,7 +326,9 @@
         .withSuccessHandler(function (saved) {
           isSaving = false;
           saveButton.disabled = false;
-          document.getElementById("expense-form").reset();
+          document.getElementById("item").value = "";
+          jpyInput.value = "";
+          twdInput.value = "";
           inputCurrency = "JPY";
           const successMessage = "已記錄「" + saved.item + "」：¥" +
             Math.round(saved.jpy).toLocaleString("zh-TW") + "（NT$" +
@@ -233,11 +345,19 @@
         .saveExpense({
           item: item,
           currency: inputCurrency,
-          amount: amount
+          amount: amount,
+          payer: payer,
+          sharers: sharers
         });
     });
 
-    document.getElementById("refresh-button").addEventListener("click", loadDashboard);
+    document.getElementById("share-all").addEventListener("click", function () {
+      document.querySelectorAll("#sharers input").forEach(function (input) { input.checked = true; });
+    });
+    document.getElementById("share-none").addEventListener("click", function () {
+      document.querySelectorAll("#sharers input").forEach(function (input) { input.checked = false; });
+    });
+    document.getElementById("refresh-button").addEventListener("click", function () { loadDashboard(); });
     loadDashboard();
   </script>
 </body>
