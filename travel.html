@@ -268,6 +268,25 @@
     .pack-button { border: 2px solid var(--ink); border-radius: 999px; background: var(--blue); padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
     @media (max-width: 900px) { .weather-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pack-grid { grid-template-columns: 1fr; } }
+    .emg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .emg-card { padding: 17px; }
+    .emg-card h3 { margin: 0 0 9px; font-size: 19px; }
+    .taxi-card { background: #fff; }
+    .taxi-ask { margin: 0 0 6px; font-size: 15px; }
+    .taxi-name { display: block; font-size: 20px; font-weight: 700; line-height: 1.4; }
+    .taxi-addr { display: block; margin-top: 4px; font-size: 24px; font-weight: 700; line-height: 1.45; }
+    .taxi-tel { display: block; margin-top: 6px; font-size: 15px; }
+    .taxi-sub { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .emg-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .emg-list li { border-top: 2px dashed #d3ccbf; padding-top: 8px; font-size: 14px; }
+    .emg-list li:first-child { border-top: 0; padding-top: 0; }
+    .emg-list strong { display: block; font-size: 15px; }
+    .emg-list a[href^="tel:"] { font-weight: 700; color: #3f6f8c; }
+    .emg-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 15px; }
+    .emg-num { border: 2px solid var(--ink); border-radius: 16px; background: #fce9e4; padding: 10px; text-align: center; text-decoration: none; color: inherit; }
+    .emg-num b { display: block; font-size: 26px; line-height: 1.2; }
+    .emg-num span { font-size: 13px; }
+    @media (max-width: 760px) { .emg-grid { grid-template-columns: 1fr; } .emg-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .notice { margin-top: 18px; background: #fff4d8; padding: 13px 16px; font-size: 14px; }
     footer { border-top: var(--line); padding: 22px 16px 30px; text-align: center; font-size: 14px; }
     .footer-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
@@ -337,7 +356,7 @@
     </a>
     <nav aria-label="主選單">
       <ul class="nav-links">
-        <li><a href="#home">首頁</a></li><li><a href="#flights">航班</a></li><li><a href="#weather">天氣</a></li><li><a href="#itinerary">行程</a></li><li><a href="#map-list">地圖清單</a></li><li><a href="#expense">旅費記帳</a></li><li><a href="#todo">待辦</a></li><li><a href="#packing">行李</a></li><li><a href="#stay">住宿</a></li><li><a href="#tax-free">退稅新制</a></li>
+        <li><a href="#home">首頁</a></li><li><a href="#flights">航班</a></li><li><a href="#weather">天氣</a></li><li><a href="#itinerary">行程</a></li><li><a href="#map-list">地圖清單</a></li><li><a href="#expense">旅費記帳</a></li><li><a href="#todo">待辦</a></li><li><a href="#packing">行李</a></li><li><a href="#stay">住宿</a></li><li><a href="#tax-free">退稅新制</a></li><li><a href="#emergency">緊急</a></li>
       </ul>
     </nav>
   </header>
@@ -568,6 +587,68 @@
         <a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm" target="_blank" rel="noopener noreferrer">國稅廳：退稅方式官方專頁與問答</a>
         <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/map.htm" target="_blank" rel="noopener noreferrer">日本海關：各空港免稅確認位置</a>
       </div>
+    </section>
+
+    <section class="section" id="emergency" aria-labelledby="emergency-title">
+      <div class="section-heading">
+        <h2 id="emergency-title"><span class="dot dot--coral"></span>緊急資訊</h2>
+        <p class="section-note">手機上點電話號碼就能直接撥打</p>
+      </div>
+      <div class="emg-numbers">
+        <a class="emg-num" href="tel:119"><b>119</b><span>救護車・火災</span></a>
+        <a class="emg-num" href="tel:110"><b>110</b><span>警察</span></a>
+        <a class="emg-num" href="tel:%238000"><b>#8000</b><span>兒童急病諮詢（日文）</span></a>
+        <a class="emg-num" href="tel:05038162787"><b>050-3816-2787</b><span>JNTO 旅客熱線（中文・24 小時）</span></a>
+      </div>
+      <div class="emg-grid">
+        <article class="card emg-card taxi-card">
+          <h3>給計程車司機看：熊本飯店</h3>
+          <p class="taxi-ask">このホテルまでお願いします。</p>
+          <span class="taxi-name">KOKO HOTEL Premier 熊本</span>
+          <span class="taxi-addr">熊本県熊本市中央区桜町3-20</span>
+          <span class="taxi-tel">電話 <a href="tel:0963556700">096-355-6700</a></span>
+          <p class="taxi-sub">2/28–3/3 住宿・SAKURA MACHI、熊本桜町バスターミナル旁</p>
+        </article>
+        <article class="card emg-card taxi-card">
+          <h3>給計程車司機看：福岡飯店</h3>
+          <p class="taxi-ask">このホテルまでお願いします。</p>
+          <span class="taxi-name">西鉄ホテル クルーム 博多祇園 櫛田神社前</span>
+          <span class="taxi-addr">福岡県福岡市博多区祇園町6-30</span>
+          <span class="taxi-tel">電話 <a href="tel:0922355050">092-235-5050</a></span>
+          <p class="taxi-sub">3/3–3/6 住宿・地下鉄櫛田神社前駅すぐ</p>
+        </article>
+        <article class="card emg-card">
+          <h3>熊本：晚上、假日看病</h3>
+          <ul class="emg-list">
+            <li><strong>熊本地域医療センター（休日夜間急患センター）</strong>熊本市中央区本荘5丁目16-10・<a href="tel:0963633311">096-363-3311</a><br>內科、外科、小兒科。小兒科平日 18:00 到隔天早上 7:30 受理，週日、假日 8:00 起；內科、外科到 22:00 受理。</li>
+            <li><strong>熊本赤十字病院</strong>熊本市東区長嶺南2丁目1-1・<a href="tel:0963842111">096-384-2111</a><br>大型急救醫院，重症直接叫 119。</li>
+          </ul>
+        </article>
+        <article class="card emg-card">
+          <h3>福岡：晚上、假日看病</h3>
+          <ul class="emg-list">
+            <li><strong>福岡市立急患診療センター</strong>福岡市早良区百道浜1丁目6-9・<a href="tel:0928471099">092-847-1099</a><br>內科、小兒科、外科等。小兒科平日 19:30 到隔天早上 6:30、週六 17:00 起、週日假日 9:00 起受理。離福岡塔很近；從飯店搭計程車約 20 分。</li>
+            <li><strong>#7119 救急安心センター</strong><a href="tel:%237119">#7119</a>（日文）・不確定要不要叫救護車時可以先打來問。</li>
+          </ul>
+        </article>
+        <article class="card emg-card">
+          <h3>台灣駐福岡辦事處</h3>
+          <ul class="emg-list">
+            <li><strong>台北駐大阪經濟文化辦事處 福岡分處</strong>福岡市中央区桜坂3-12-42・<a href="tel:0927342810">092-734-2810</a><br>上班時間 9:00–12:00、13:00–18:00。管轄熊本、福岡等九州各縣。護照遺失、補發入國文件找這裡。</li>
+            <li><strong>急難救助專線</strong><a href="tel:09019229740">090-1922-9740</a><br>只限車禍、重大傷病、被捕等緊急狀況。</li>
+            <li><strong>外交部緊急聯絡中心（24 小時）</strong><a href="tel:+886800085095">+886-800-085-095</a></li>
+          </ul>
+        </article>
+        <article class="card emg-card">
+          <h3>遇到狀況時</h3>
+          <ul class="emg-list">
+            <li><strong>護照遺失</strong>先到附近警察局（交番）報案拿證明，再聯絡福岡分處。</li>
+            <li><strong>小朋友發燒、身體不舒服</strong>白天先問飯店櫃台附近的小兒科；晚上去上面的急患中心。記得帶護照和保險資料，看病收據留著回台申請理賠。</li>
+            <li><strong>有人走散</strong>約好在飯店大廳集合，並請每個人手機存好飯店地址。</li>
+          </ul>
+        </article>
+      </div>
+      <p class="weather-note">資料查詢日期 2026/12/20，出發前請再確認醫院時間與電話。</p>
     </section>
   </main>
   <footer>
