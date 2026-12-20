@@ -98,12 +98,15 @@
     .flight-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
     .pill { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; background: var(--green); padding: 2px 12px; font-size: 13px; }
     .flight-no { font-size: 20px; font-weight: 700; }
-    .route { display: grid; grid-template-columns: 1fr 42px 1fr; align-items: center; gap: 8px; }
+    .route { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: center; gap: 10px; }
     .airport:last-child { text-align: right; }
     .airport-code { display: block; font-size: 23px; font-weight: 700; line-height: 1.2; }
     .airport-time { display: block; margin-top: 3px; font-size: 22px; }
     .airport-name { display: block; color: var(--muted); font-size: 13px; }
-    .route-icon { width: 38px; height: 38px; }
+    .route-track { position: relative; display: block; height: 38px; }
+    .route-track::before { position: absolute; top: 50%; left: 0; right: 0; border-top: 2px dashed #c8c0b3; content: ""; }
+    .route-icon { position: absolute; top: 0; left: 0; width: 38px; height: 38px; animation: fly 3.6s ease-in-out infinite; }
+    @keyframes fly { 0% { left: 0; opacity: 0; transform: scaleX(-1) translateY(3px); } 12% { opacity: 1; } 50% { transform: scaleX(-1) translateY(-3px); } 85% { opacity: 1; } 100% { left: calc(100% - 38px); opacity: 0; transform: scaleX(-1) translateY(3px); } }
     .flight-note { margin: 12px 0 0; border-top: 2px dashed #c8c0b3; padding-top: 9px; color: var(--muted); font-size: 13px; }
     .tabs {
       display: flex;
@@ -230,7 +233,16 @@
     .weather-kind { display: inline-block; margin-top: 4px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff4d8; padding: 0 7px; font-size: 11px; }
     .weather-kind--live { background: var(--green); }
     .weather-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
-    .day-weather { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; padding: 1px 10px; font-size: 13px; }
+    .day-weather { min-width: 170px; margin-left: auto; border: 2px solid var(--ink); border-radius: 16px; background: #eaf5f8; padding: 8px 12px; line-height: 1.4; }
+    .day-weather--k { background: #fdf0e9; }
+    .dw-top { display: flex; align-items: center; gap: 8px; }
+    .dw-icon { font-size: 30px; line-height: 1; }
+    .dw-temp { display: block; font-size: 18px; font-weight: 700; }
+    .dw-city { display: block; color: var(--muted); font-size: 12px; }
+    .dw-detail { display: block; margin-top: 3px; font-size: 13px; }
+    .dw-kind { display: inline-block; margin-top: 4px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff4d8; padding: 0 7px; font-size: 11px; }
+    .dw-kind--live { background: var(--green); }
+    @media (max-width: 620px) { .day-title { flex-wrap: wrap; } .day-weather { width: 100%; margin-left: 0; } }
     .leg-title { margin: 0 0 9px; font-size: 16px; }
     .leg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 22px; }
     .leg { border: 2px solid var(--ink); border-radius: 16px; background: #fff; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
@@ -296,13 +308,14 @@
       .event-body h4 { font-size: 16px; }
       .event-body p { font-size: 13px; }
       .choice-grid { grid-template-columns: 1fr; }
-      .route { grid-template-columns: 1fr 32px 1fr; gap: 4px; }
+      .route { grid-template-columns: auto minmax(50px, 1fr) auto; gap: 6px; }
       .airport-code { font-size: 20px; }
       .airport-time { font-size: 20px; }
       .airport-name { font-size: 12px; }
       .flight-card { padding: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .route-icon { left: calc(50% - 19px); animation: none; transform: scaleX(-1); }
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .itinerary-panel { animation: none; }
     }
@@ -390,7 +403,7 @@
           <div class="flight-head"><span class="pill">去程・2/28（日）</span><span class="flight-no">JX846</span></div>
           <div class="route">
             <div class="airport"><span class="airport-code">TPE</span><span class="airport-time">07:30</span><span class="airport-name">桃園・第一航廈</span></div>
-            <svg class="route-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 20 23 30 8q3-3 5 0l-5 15 11-2q4 0 4 3t-4 3l-11-1 5 14q-2 3-5 0L20 29 6 26Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            <span class="route-track" aria-hidden="true"><svg class="route-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 20 23 30 8q3-3 5 0l-5 15 11-2q4 0 4 3t-4 3l-11-1 5 14q-2 3-5 0L20 29 6 26Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
             <div class="airport"><span class="airport-code">KMJ</span><span class="airport-time">10:35</span><span class="airport-name">熊本機場</span></div>
           </div>
         </article>
@@ -398,7 +411,7 @@
           <div class="flight-head"><span class="pill" style="background:var(--coral)">回程・3/6（六）</span><span class="flight-no">JX841</span></div>
           <div class="route">
             <div class="airport"><span class="airport-code">FUK</span><span class="airport-time">19:10</span><span class="airport-name">福岡・國際線</span></div>
-            <svg class="route-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 20 23 30 8q3-3 5 0l-5 15 11-2q4 0 4 3t-4 3l-11-1 5 14q-2 3-5 0L20 29 6 26Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            <span class="route-track" aria-hidden="true"><svg class="route-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 20 23 30 8q3-3 5 0l-5 15 11-2q4 0 4 3t-4 3l-11-1 5 14q-2 3-5 0L20 29 6 26Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
             <div class="airport"><span class="airport-code">TPE</span><span class="airport-time">20:50</span><span class="airport-name">桃園・第一航廈</span></div>
           </div>
           <p class="flight-note">預計 16:00 到福岡國際線航廈，先辦新制退稅再托運；實際報到截止時間以航空公司公告為準。</p>
@@ -479,9 +492,9 @@
     <section class="section" id="packing" aria-labelledby="packing-title">
       <div class="section-heading">
         <h2 id="packing-title"><span class="dot dot--green"></span>行李打勾清單</h2>
-        <p class="section-note">每個人各自一份，勾選會保存在這台裝置上</p>
+        <p class="section-note">大人、小學生、幼兒各一份，勾選會保存在這台裝置上</p>
       </div>
-      <div class="pack-people" id="pack-people" role="group" aria-label="選擇要看誰的行李"></div>
+      <div class="pack-people" id="pack-people" role="group" aria-label="選擇清單"></div>
       <article class="card pack-card" id="pack-card"></article>
     </section>
 
@@ -1143,7 +1156,7 @@
       ]
     };
 
-    const packPeople = ["大人 1", "大人 2", "大人 3", "大人 4", "大人 5", "小學生", "幼兒"];
+    const packPeople = ["大人", "小學生", "幼兒"];
     const packCommon = [
       { title: "證件與錢", items: ["護照", "電子機票／登機證（手機）", "日幣現金", "信用卡", "IC 卡（Suica、SUGOCA 等）", "手機、充電線、行動電源"] },
       { title: "衣物", items: ["保暖外套", "毛衣或刷毛衣", "帽子、圍巾、手套", "好走的鞋子", "換洗衣物 7 天", "睡衣"] },
@@ -1198,7 +1211,7 @@
       const dayLegs = legs[day.date] || [];
       const legCards = dayLegs.length ? `<h4 class="leg-title">今天的交通</h4><div class="leg-grid">${dayLegs.map((leg) => `<div class="leg"><div class="leg-head"><span class="leg-time">${leg.time}</span><span class="transport ${transportClass(leg.mode)}">${leg.mode}</span></div><span class="leg-route">${leg.route}</span><dl><dt>時間</dt><dd>${leg.duration}</dd><dt>車資</dt><dd>${leg.fare}</dd></dl>${leg.note ? `<p class="leg-note">${leg.note}</p>` : ""}</div>`).join("")}</div>` : "";
       const choices = day.choices ? `<div class="choice-grid" aria-label="彈性替代行程">${day.choices.map((choice) => `<div class="choice"><h4>${choice.title}</h4><p>${choice.text}</p></div>`).join("")}</div>` : "";
-      panel.innerHTML = `<article class="day-card"><header class="day-title"><span class="day-illustration" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39h34M11 39V20l13-10 13 10v19M18 39V27h12v12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 20h32" stroke="#3E3A39" stroke-width="3"/><circle cx="35" cy="10" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/></svg></span><div><h3>${day.date}（${day.weekday.slice(1)}）${day.title}</h3><p>Day ${index + 1}・${day.city}</p><span class="day-weather" data-weather-date="${day.date}">天氣讀取中…</span></div></header>${alert}${legCards}<ol class="timeline">${events}</ol>${choices}</article>`;
+      panel.innerHTML = `<article class="day-card"><header class="day-title"><span class="day-illustration" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39h34M11 39V20l13-10 13 10v19M18 39V27h12v12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 20h32" stroke="#3E3A39" stroke-width="3"/><circle cx="35" cy="10" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/></svg></span><div><h3>${day.date}（${day.weekday.slice(1)}）${day.title}</h3><p>Day ${index + 1}・${day.city}</p></div><aside class="day-weather" data-weather-date="${day.date}" aria-label="${day.date} 天氣">天氣讀取中…</aside></header>${alert}${legCards}<ol class="timeline">${events}</ol>${choices}</article>`;
       panelsElement.append(panel);
       tab.addEventListener("click", () => selectDay(index, false));
       tab.addEventListener("keydown", (event) => {
@@ -1270,14 +1283,17 @@
           const w = describeWeather(live.code);
           const rain = Number.isFinite(live.rain) ? `降雨 ${live.rain}%` : "";
           card.innerHTML = `<span class="weather-date">${date}</span><span class="weather-city">${cityLabel}</span><span class="weather-icon" aria-hidden="true">${w.icon}</span><span class="weather-temp">${Math.round(live.min)}–${Math.round(live.max)}°C</span><span class="weather-rain">${w.text}${rain ? "・" + rain : ""}</span><span class="weather-kind weather-kind--live">預報</span>`;
-          chip = `${w.icon} ${city.name} ${Math.round(live.min)}–${Math.round(live.max)}°C${rain ? "・" + rain : ""}`;
+          chip = { icon: w.icon, temp: `${Math.round(live.min)}–${Math.round(live.max)}°C`, detail: `${w.text}${rain ? "・" + rain : ""}`, kind: "天氣預報", live: true };
         } else {
           card.innerHTML = `<span class="weather-date">${date}</span><span class="weather-city">${cityLabel}</span><span class="weather-icon" aria-hidden="true">🧥</span><span class="weather-temp">約 ${city.normal.min}–${city.normal.max}°C</span><span class="weather-rain">往年同期</span><span class="weather-kind">參考</span>`;
-          chip = `🧥 ${city.name} 往年約 ${city.normal.min}–${city.normal.max}°C`;
+          chip = { icon: "🧥", temp: `約 ${city.normal.min}–${city.normal.max}°C`, detail: "早晚冷，帶保暖外套", kind: "往年同期・2/12 起顯示預報", live: false };
         }
         grid.append(card);
         const dayChip = document.querySelector(`[data-weather-date="${date}"]`);
-        if (dayChip) dayChip.textContent = chip;
+        if (dayChip) {
+          dayChip.className = `day-weather day-weather--${info.city}`;
+          dayChip.innerHTML = `<div class="dw-top"><span class="dw-icon" aria-hidden="true">${chip.icon}</span><div><span class="dw-temp">${chip.temp}</span><span class="dw-city">${cityLabel}</span></div></div><span class="dw-detail">${chip.detail}</span><span class="dw-kind${chip.live ? " dw-kind--live" : ""}">${chip.kind}</span>`;
+        }
       });
       const note = document.getElementById("weather-note");
       if (liveCount === 7) note.textContent = "預報資料來自 Open-Meteo，每次打開網頁會更新；出門前再看一次日本氣象廳。";
@@ -1309,7 +1325,7 @@
     }
     loadWeather();
 
-    const packKey = "kyushu-family-trip-2027-packing";
+    const packKey = "kyushu-family-trip-2027-packing-v2";
     let packState = { names: {}, checked: {}, current: 0 };
     try {
       const stored = JSON.parse(localStorage.getItem(packKey) || "null");
@@ -1326,7 +1342,7 @@
       if (label === "幼兒") return [...packCommon, packChild, packInfant];
       return packCommon;
     }
-    function personName(index) { return packState.names[index] || packPeople[index]; }
+    function personName(index) { return packPeople[index]; }
     function packProgress(index) {
       const all = packGroupsFor(index).flatMap((g) => g.items.map((item) => `${g.title}::${item}`));
       const done = all.filter((key) => (packState.checked[index] || {})[key]).length;
@@ -1359,20 +1375,7 @@
       const title = document.createElement("h3");
       const [done, total] = packProgress(index);
       title.textContent = `${personName(index)} 的行李（${done}/${total}）`;
-      const rename = document.createElement("label");
-      rename.className = "pack-rename";
-      rename.textContent = "名字";
-      const input = document.createElement("input");
-      input.value = packState.names[index] || "";
-      input.placeholder = packPeople[index];
-      input.maxLength = 12;
-      input.addEventListener("change", () => {
-        const value = input.value.trim();
-        if (value) packState.names[index] = value; else delete packState.names[index];
-        savePack(); renderPack();
-      });
-      rename.append(input);
-      head.append(title, rename);
+      head.append(title);
       const grid = document.createElement("div");
       grid.className = "pack-grid";
       const checked = packState.checked[index] || (packState.checked[index] = {});
@@ -1409,7 +1412,7 @@
       const clear = document.createElement("button");
       clear.type = "button";
       clear.className = "pack-button";
-      clear.textContent = "清除這個人的勾選";
+      clear.textContent = "清除這份清單的勾選";
       clear.addEventListener("click", () => { packState.checked[index] = {}; savePack(); renderPack(); });
       actions.append(clear);
       card.append(head, grid, actions);
